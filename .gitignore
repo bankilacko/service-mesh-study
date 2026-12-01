@@ -1,0 +1,39 @@
+﻿# Benchmark results and generated reports
+results/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Generated Excel lock files
+~$*.xlsx
+~$*.xlsm
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Kubernetes local secrets
+kubernetes/postgres-secret.env
+
+# Grafana local credentials
+monitoring/grafana-admin.env

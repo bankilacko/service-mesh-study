@@ -14,7 +14,9 @@ DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "5432")
 DB_NAME = os.getenv("DB_NAME", "service_db")
 DB_USER = os.getenv("DB_USER", "postgres")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "postgres")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+if not DB_PASSWORD or not DB_PASSWORD.strip():
+    raise RuntimeError("DB_PASSWORD must be set to a non-empty value")
 
 DB_CONNECT_TIMEOUT = 2
 
@@ -109,17 +111,13 @@ async def get_upstream_json(
 
 @app.get("/health")
 async def health():
-    # Liveness check:
-    # csak azt ellenorzi, hogy az alkalmazas mukodik-e.
-    # Nem fugg a PostgreSQL elerhetosegetol.
+    # Liveness is independent of PostgreSQL availability.
     return {"status": "ok"}
 
 
 @app.get("/ready")
 def ready():
-    # Readiness check:
-    # ellenorzi, hogy az alkalmazas kepes-e
-    # PostgreSQL-lekerdezest kiszolgalni.
+    # Readiness requires a working PostgreSQL query.
     try:
         with get_connection() as connection:
             with connection.cursor() as cursor:

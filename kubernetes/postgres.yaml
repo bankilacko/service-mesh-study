@@ -1,15 +1,4 @@
 apiVersion: v1
-kind: Secret
-metadata:
-  name: postgres-secret
-type: Opaque
-stringData:
-  POSTGRES_USER: postgres
-  POSTGRES_PASSWORD: postgres
-  POSTGRES_DB: service_db
-
----
-apiVersion: v1
 kind: ConfigMap
 metadata:
   name: postgres-init
@@ -86,7 +75,7 @@ spec:
               command:
                 - sh
                 - -c
-                - pg_isready -U postgres -d service_db
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
             initialDelaySeconds: 5
             periodSeconds: 5
 
@@ -95,7 +84,7 @@ spec:
               command:
                 - sh
                 - -c
-                - pg_isready -U postgres -d service_db
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
             initialDelaySeconds: 15
             periodSeconds: 10
 

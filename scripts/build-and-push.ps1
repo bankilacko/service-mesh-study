@@ -2,15 +2,15 @@ $ErrorActionPreference = "Stop"
 
 $services = @(
     @{
-        Name = "api-service"
+        Name  = "api-service"
         Image = "bankilacko11/api-service:latest"
     },
     @{
-        Name = "cpu-service"
+        Name  = "cpu-service"
         Image = "bankilacko11/cpu-service:latest"
     },
     @{
-        Name = "db-service"
+        Name  = "db-service"
         Image = "bankilacko11/db-service:latest"
     }
 )

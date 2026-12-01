@@ -25,7 +25,7 @@ spec:
               value: postgres
 
             - name: DB_PORT
-              value: "5432"
+              value: '5432'
 
             - name: DB_NAME
               valueFrom:
@@ -46,8 +46,8 @@ spec:
                   key: POSTGRES_PASSWORD
 
           # Readiness:
-          # a pod csak akkor kapjon forgalmat,
-          # ha a PostgreSQL elerheto.
+          # Send traffic to the pod only when
+          # PostgreSQL is reachable.
           readinessProbe:
             httpGet:
               path: /ready
@@ -60,8 +60,8 @@ spec:
             failureThreshold: 3
 
           # Liveness:
-          # csak az alkalmazas eletkepesseget ellenorzi,
-          # a PostgreSQL elerhetosegetol fuggetlenul.
+          # Check only that the application is alive,
+          # regardless of PostgreSQL availability.
           livenessProbe:
             httpGet:
               path: /health
