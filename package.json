@@ -1,0 +1,32 @@
+{
+  "name": "service-mesh-study",
+  "version": "1.0.0",
+  "description": "A configurable benchmarking framework for evaluating the performance and resource overhead introduced by a service mesh in a Kubernetes-based microservice application.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "npm run format:prettier && npm run format:powershell && npm run format:bash",
+    "format:check": "npm run format:check:prettier && npm run format:check:powershell && npm run format:check:bash",
+    "format:prettier": "prettier . --write --ignore-unknown",
+    "format:powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/format-powershell.ps1",
+    "format:bash": "shfmt -w -i 4 -ci -sr ./scripts/deploy-environment.sh ./scripts/deploy-monitoring.sh",
+    "format:check:prettier": "prettier . --check --ignore-unknown",
+    "format:check:powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/format-powershell.ps1 -Check",
+    "format:check:bash": "shfmt -d -i 4 -ci -sr ./scripts/deploy-environment.sh ./scripts/deploy-monitoring.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bankilacko/service-mesh-study.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/bankilacko/service-mesh-study/issues"
+  },
+  "homepage": "https://github.com/bankilacko/service-mesh-study#readme",
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}
