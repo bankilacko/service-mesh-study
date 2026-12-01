@@ -1,0 +1,17 @@
+{
+  "namespace": "service-mesh-study",
+  "experimentName": "benchmark-v1",
+  "baseUrl": "http://152.66.245.139:22290",
+  "prometheusUrl": "http://152.66.245.139:22293",
+  "scenarios": ["cpu", "db", "chain-cpu", "chain-db"],
+  "vus": [1, 5, 10],
+  "repeats": [1, 2, 3],
+  "maxHttpFailureRate": 0,
+  "minCheckPassRate": 1,
+  "loadProfile": {
+    "rampUp": "15s",
+    "hold": "3m",
+    "rampDown": "15s"
+  },
+  "pauseSeconds": 10
+}
