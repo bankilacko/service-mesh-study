@@ -1,0 +1,34 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: monitoring
+
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    grafana_dashboard: '1'
+
+configMapGenerator:
+  - name: grafana-dashboard-api-service
+    files:
+      - api-service.json
+
+  - name: grafana-dashboard-cpu-service
+    files:
+      - cpu-service.json
+
+  - name: grafana-dashboard-db-service
+    files:
+      - db-service.json
+
+  - name: grafana-dashboard-overview
+    files:
+      - overview.json
+
+  - name: grafana-dashboard-performance
+    files:
+      - performance.json
+
+  - name: grafana-dashboard-postgresql
+    files:
+      - postgresql.json

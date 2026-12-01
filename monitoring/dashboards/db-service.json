@@ -111,7 +111,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(\r\n  rate(\r\n    container_cpu_usage_seconds_total{\r\n      namespace=\"default\",\r\n      pod=~\"db-service-.*\",\r\n      container=\"db-service\"\r\n    }[1m]\r\n  )\r\n) * 1000",
+          "expr": "sum(\r\n  rate(\r\n    container_cpu_usage_seconds_total{\r\n      namespace=\"${namespace}\",\r\n      pod=~\"db-service-.*\",\r\n      container=\"db-service\"\r\n    }[1m]\r\n  )\r\n) * 1000",
           "legendFormat": "Application",
           "range": true,
           "refId": "A"
@@ -122,7 +122,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(\r\n  rate(\r\n    container_cpu_usage_seconds_total{\r\n      namespace=\"default\",\r\n      pod=~\"db-service-.*\",\r\n      container!=\"\",\r\n      container!=\"POD\"\r\n    }[1m]\r\n  )\r\n) * 1000",
+          "expr": "sum(\r\n  rate(\r\n    container_cpu_usage_seconds_total{\r\n      namespace=\"${namespace}\",\r\n      pod=~\"db-service-.*\",\r\n      container!=\"\",\r\n      container!=\"POD\"\r\n    }[1m]\r\n  )\r\n) * 1000",
           "hide": true,
           "instant": false,
           "legendFormat": "Pod Total",
@@ -201,9 +201,7 @@
               "id": "byNames",
               "options": {
                 "mode": "exclude",
-                "names": [
-                  "Value"
-                ],
+                "names": ["Value"],
                 "prefix": "All except:",
                 "readOnly": true
               }
@@ -245,7 +243,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(\r\n  container_memory_working_set_bytes{\r\n    namespace=\"default\",\r\n    pod=~\"db-service-.*\",\r\n    container=\"db-service\"\r\n  }\r\n)",
+          "expr": "sum(\r\n  container_memory_working_set_bytes{\r\n    namespace=\"${namespace}\",\r\n    pod=~\"db-service-.*\",\r\n    container=\"db-service\"\r\n  }\r\n)",
           "legendFormat": "Application",
           "range": true,
           "refId": "A"
@@ -256,7 +254,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum(\r\n  container_memory_working_set_bytes{\r\n    namespace=\"default\",\r\n    pod=~\"db-service-.*\",\r\n    container!=\"\",\r\n    container!=\"POD\"\r\n  }\r\n)",
+          "expr": "sum(\r\n  container_memory_working_set_bytes{\r\n    namespace=\"${namespace}\",\r\n    pod=~\"db-service-.*\",\r\n    container!=\"\",\r\n    container!=\"POD\"\r\n  }\r\n)",
           "hide": true,
           "instant": false,
           "legendFormat": "Pod Total",
@@ -308,9 +306,7 @@
         "orientation": "auto",
         "percentChangeColorMode": "standard",
         "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
+          "calcs": ["lastNotNull"],
           "fields": "",
           "values": false
         },
@@ -322,7 +318,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(\r\n  increase(\r\n    kube_pod_container_status_restarts_total{\r\n      namespace=\"default\",\r\n      pod=~\"db-service-.*\",\r\n      container=\"db-service\"\r\n    }[$__range]\r\n  )\r\n)",
+          "expr": "sum(\r\n  increase(\r\n    kube_pod_container_status_restarts_total{\r\n      namespace=\"${namespace}\",\r\n      pod=~\"db-service-.*\",\r\n      container=\"db-service\"\r\n    }[$__range]\r\n  )\r\n)",
           "legendFormat": "__auto",
           "range": true,
           "refId": "A"
@@ -336,7 +332,18 @@
   "schemaVersion": 42,
   "tags": [],
   "templating": {
-    "list": []
+    "list": [
+      {
+        "name": "namespace",
+        "label": "Namespace",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "prometheus" },
+        "definition": "label_values(kube_pod_info, namespace)",
+        "query": "label_values(kube_pod_info, namespace)",
+        "refresh": 1,
+        "current": { "text": "service-mesh-study", "value": "service-mesh-study" }
+      }
+    ]
   },
   "time": {
     "from": "now-6h",
